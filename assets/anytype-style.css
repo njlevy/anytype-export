@@ -1,0 +1,217 @@
+/* anytype-export: Matches Anytype's published page visual style */
+/* Source: anytype-publish-renderer _vars.scss + _mixins.scss + block/*.scss */
+
+:root {
+    --color-text-primary: #252525;
+    --color-text-secondary: #949494;
+    --color-text-tertiary: #bfbfbf;
+    --color-shape-primary: #e3e3e3;
+    --color-shape-secondary: #ebebeb;
+    --color-shape-tertiary: #f2f2f2;
+    --color-bg-primary: #fff;
+    --color-control-accent: #252525;
+
+    --font-size-paragraph: 16px;
+    --line-height-paragraph: 24px;
+    --letter-spacing-paragraph: -0.2px;
+
+    --font-size-title: 36px;
+    --line-height-title: 40px;
+    --letter-spacing-title: -0.64px;
+
+    --font-size-header1: 28px;
+    --line-height-header1: 32px;
+    --letter-spacing-header1: -0.56px;
+
+    --font-size-header2: 22px;
+    --line-height-header2: 28px;
+    --letter-spacing-header2: -0.48px;
+
+    --font-size-header3: 18px;
+    --line-height-header3: 26px;
+    --letter-spacing-header3: -0.28px;
+
+    --font-size-small: 12px;
+    --line-height-small: 18px;
+}
+
+/* ── Reset ────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Base ─────────────────────────────────────────────────────── */
+body {
+    font-family: 'Inter', 'Heebo', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+    font-size: var(--font-size-paragraph);
+    line-height: var(--line-height-paragraph);
+    letter-spacing: var(--letter-spacing-paragraph);
+    color: var(--color-text-primary);
+    background: var(--color-bg-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Container (matches Anytype .blocks) ──────────────────────── */
+.blocks {
+    width: 704px;
+    margin: 0 auto;
+    padding: 56px 0 80px;
+}
+
+/* ── Typography ───────────────────────────────────────────────── */
+h1 {
+    font-size: var(--font-size-header1);
+    line-height: var(--line-height-header1);
+    letter-spacing: var(--letter-spacing-header1);
+    font-weight: 700;
+    padding: 25px 0 0;
+    margin: 0 0 2px;
+}
+
+h1:first-child {
+    font-size: var(--font-size-title);
+    line-height: var(--line-height-title);
+    letter-spacing: var(--letter-spacing-title);
+    padding-top: 6px;
+}
+
+h2 {
+    font-size: var(--font-size-header2);
+    line-height: var(--line-height-header2);
+    letter-spacing: var(--letter-spacing-header2);
+    font-weight: 700;
+    padding: 14px 0 0;
+    margin: 0 0 2px;
+}
+
+h3 {
+    font-size: var(--font-size-header3);
+    line-height: var(--line-height-header3);
+    letter-spacing: var(--letter-spacing-header3);
+    font-weight: 700;
+    padding: 13px 0 2px;
+    margin: 0 0 2px;
+}
+
+p {
+    margin: 0 0 2px;
+    word-break: break-word;
+}
+
+strong { font-weight: 700; }
+em { font-style: italic; }
+
+/* ── Links ────────────────────────────────────────────────────── */
+a {
+    color: var(--color-text-primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--color-shape-primary);
+}
+a:hover {
+    text-decoration-color: var(--color-text-primary);
+}
+
+/* ── Lists ────────────────────────────────────────────────────── */
+ul, ol {
+    margin: 0 0 2px;
+    padding-inline-start: 30px;
+}
+
+li {
+    margin: 0 0 2px;
+    word-break: break-word;
+}
+
+/* ── Horizontal rules ─────────────────────────────────────────── */
+hr {
+    border: none;
+    border-top: 1px solid var(--color-shape-secondary);
+    margin: 24px 0;
+}
+
+/* ── Blockquote (matches Anytype .textQuote) ──────────────────── */
+blockquote {
+    padding-inline-start: 24px;
+    border-inline-start: 1.5px solid var(--color-text-primary);
+    margin: 0 0 2px;
+}
+
+/* ── Code ─────────────────────────────────────────────────────── */
+code {
+    font-family: 'IBM Plex Mono', 'SF Mono', 'Fira Code', 'Consolas', monospace;
+    font-size: 0.9em;
+    background: var(--color-shape-tertiary);
+    padding: 1px 4px;
+    border-radius: 3px;
+    direction: ltr;
+    unicode-bidi: embed;
+}
+
+pre {
+    direction: ltr;
+    text-align: left;
+    background: var(--color-shape-tertiary);
+    padding: 16px;
+    border-radius: 6px;
+    overflow-x: auto;
+    margin: 0 0 2px;
+    tab-size: 4;
+}
+
+pre code {
+    background: none;
+    padding: 0;
+    font-size: var(--font-size-paragraph);
+}
+
+/* ── Tables ───────────────────────────────────────────────────── */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 4px 0;
+}
+
+th, td {
+    padding: 6px 10px;
+    border: 1px solid var(--color-shape-secondary);
+    text-align: start;
+}
+
+th {
+    background: var(--color-shape-tertiary);
+    font-weight: 600;
+}
+
+/* ── RTL ──────────────────────────────────────────────────────── */
+[dir="rtl"] {
+    text-align: right;
+}
+
+[dir="rtl"] code {
+    direction: ltr;
+    unicode-bidi: embed;
+}
+
+/* Numbered list markers: prevent ".1" instead of "1." in RTL */
+[dir="rtl"] ol {
+    list-style-position: inside;
+}
+
+[dir="rtl"] ol li::marker {
+    unicode-bidi: bidi-override;
+    direction: ltr;
+}
+
+/* ── Responsive ───────────────────────────────────────────────── */
+@media (max-width: 800px) {
+    .blocks {
+        width: auto;
+        padding: 24px 16px 60px;
+    }
+}
+
+@media print {
+    body { background: white; }
+    .blocks { width: auto; padding: 0; }
+    a { text-decoration: none; color: inherit; }
+}
